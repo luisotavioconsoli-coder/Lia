@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Spotify Wrapped ❤️ Lia</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="progress"></div>
+
+<section class="slide active">
+    <div class="spotify">Spotify Wrapped</div>
+
+    <h1>Lia & Luís</h1>
+
+    <p>Nossa retrospectiva do amor ❤️</p>
+
+    <button onclick="nextSlide()">
+        COMEÇAR
+    </button>
+</section>
+
+<section class="slide">
+    <h2>Sua música mais tocada no meu coração 🎵</h2>
+
+    <img src="foto1.jpg">
+
+    <div class="music">
+        Foi Assim<br>
+        <span>Sotam</span>
+    </div>
+
+    <button onclick="nextSlide()">Próximo</button>
+</section>
+
+<section class="slide">
+    <h2>O sorriso que mais apareceu no meu ano ❤️</h2>
+
+    <img src="foto2.jpg">
+
+    <button onclick="nextSlide()">Próximo</button>
+</section>
+
+<section class="slide">
+    <h2>Nosso lugar favorito</h2>
+
+    <img src="foto3.jpg">
+
+    <p>Juntos.</p>
+
+    <button onclick="nextSlide()">Próximo</button>
+</section>
+
+<section class="slide">
+    <h2>Estatísticas do nosso amor</h2>
+
+    <div class="stats">
+        ❤️ 100% carinho<br><br>
+        ✨ 100% beleza<br><br>
+        🤝 100% companheirismo<br><br>
+        ♾️ infinito amor
+    </div>
+
+    <button onclick="nextSlide()">Próximo</button>
+</section>
+
+<section class="slide">
+    <h2>Para minha pessoa favorita ❤️</h2>
+
+    <div class="letter">
+
+Oi amor,
+
+eu quero que você saiba que eu sempre estive aqui desde quando você nem pensava em mim de outra forma.
+
+Quero que você confie em mim sempre pra tudo, porque eu te amo com cada átomo do meu corpo, cada estrela no universo, cada segundo ou até milésimo que passamos juntos.
+
+Meu amor por você nem e nunca vai ser explicado.
+
+Eu te amo muitooo meu amor ❤️
+
+Com carinho,
+
+<b>Luís Otávio</b>
+
+    </div>
+
+    <button onclick="nextSlide()">Finalizar</button>
+</section>
+
+<section class="slide final">
+    <h1>❤️ Eu te amo, Lia ❤️</h1>
+
+    <p>
+    Essa retrospectiva pode acabar...
+    mas nossa história continua.
+    </p>
+
+    <div class="hearts"></div>
+</section>
+
+<script>
+
+const slides = document.querySelectorAll('.slide');
+const progress = document.querySelector('.progress');
+
+let current = 0;
+
+function updateProgress(){
+    let percent = ((current+1)/slides.length)*100;
+    progress.style.width = percent + "%";
+}
+
+function nextSlide(){
+
+    if(current < slides.length-1){
+
+        slides[current].classList.remove('active');
+
+        current++;
+
+        slides[current].classList.add('active');
+
+        updateProgress();
+    }
+}
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
